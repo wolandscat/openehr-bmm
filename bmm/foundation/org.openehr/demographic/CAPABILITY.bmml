@@ -29,4 +29,37 @@ feature_group ("access")
     |
     prop time_validity :? DV_INTERVAL<DV_DATE> ;
 
+feature_group ("infrastructure")
+
+    |
+    | Parent of this node in a compositional hierarchy.
+    |
+    prop parent : LOCATABLE ;
+
+    |
+    | The item at a path (relative to this item); only valid for unique paths, i.e. paths that
+    | resolve to a single item.
+    |
+    func item_at_path (a_path : String) : Any
+        ;
+
+    |
+    | List of items corresponding to a non-unique path.
+    |
+    func items_at_path (a_path : String) : List<Any>
+        ;
+        
+    |
+    | True if the path exists in the data with respect to the current item.
+    |
+    func path_exists (a_path : String) : Boolean
+        ;
+
+    |
+    | The path to an item relative to the root of this archetyped structure.
+    |
+    func path_of_item (a_loc : PATHABLE) : String 
+        ;
+
+
 end

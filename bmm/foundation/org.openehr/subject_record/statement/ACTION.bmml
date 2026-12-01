@@ -17,7 +17,7 @@ import org.openehr:representation;
 class ACTION
     is_a CARE_ENTRY
 
-feature_group ("access")
+feature_group ("attributes")
 
     |
     | Point in time at which this action completed. To indicate an unknown time, use a

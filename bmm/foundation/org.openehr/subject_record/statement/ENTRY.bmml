@@ -23,7 +23,7 @@ import org.openehr:representation;
 abstract class ENTRY
     is_a CONTENT_ITEM
 
-feature_group ("access")
+feature_group ("attributes")
 
     |
     | Id of human subject of this `ENTRY`, e.g.:

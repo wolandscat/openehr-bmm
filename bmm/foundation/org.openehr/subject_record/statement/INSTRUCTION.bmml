@@ -21,7 +21,7 @@ import org.openehr:representation;
 class INSTRUCTION
     is_a CARE_ENTRY
 
-feature_group ("access")
+feature_group ("attributes")
 
     |
     | Mandatory human-readable version of what the Instruction is about.

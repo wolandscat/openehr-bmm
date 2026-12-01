@@ -25,7 +25,7 @@ import org.openehr:foundation ;
 class EHR_STATUS
     is_a LOCATABLE
 
-feature_group ("access")
+feature_group ("attributes")
 
     |
     | The subject of this EHR. The `external_ref` attribute can be used to contain a direct
@@ -41,17 +41,52 @@ feature_group ("access")
     prop is_queryable : Boolean ;
 
     |
-    | True if the EHR, other than the `EHR_STATUS` object, is allowed to be written to. The
-    | `EHR_STATUS` object itself can always be written to.
-    |
-    prop is_modifiable : Boolean ;
-
-    |
     | Any other details of the EHR summary object, in the form of an archetyped
     | `ITEM_STRUCTURE`.
     |
     prop other_details :? ITEM_STRUCTURE ;
 
+
+feature_group ("status")
+
+    |
+    | True if the EHR, other than the `EHR_STATUS` object, is allowed to be written to. The
+    | `EHR_STATUS` object itself can always be written to.
+    |
+    prop is_modifiable : Boolean ;
+
+feature_group ("infrastructure")
+
+    |
+    | Parent of this node in a compositional hierarchy.
+    |
+    prop parent : LOCATABLE ;
+
+    |
+    | The item at a path (relative to this item); only valid for unique paths, i.e. paths that
+    | resolve to a single item.
+    |
+    func item_at_path (a_path : String) : Any
+        ;
+
+    |
+    | List of items corresponding to a non-unique path.
+    |
+    func items_at_path (a_path : String) : List<Any>
+        ;
+        
+    |
+    | True if the path exists in the data with respect to the current item.
+    |
+    func path_exists (a_path : String) : Boolean
+        ;
+
+    |
+    | The path to an item relative to the root of this archetyped structure.
+    |
+    func path_of_item (a_loc : PATHABLE) : String 
+        ;
+        
 invariant
     is_archetype_root: is_archetype_root;
 

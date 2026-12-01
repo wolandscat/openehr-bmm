@@ -20,7 +20,7 @@ import org.openehr:representation;
 class EVALUATION
     is_a CARE_ENTRY
 
-feature_group ("access")
+feature_group ("attributes")
 
     |
     | The data of this evaluation, in the form of a spatial data structure.

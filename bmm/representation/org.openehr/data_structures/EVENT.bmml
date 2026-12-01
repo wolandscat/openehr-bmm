@@ -17,13 +17,8 @@
 abstract class EVENT<T: ITEM_STRUCTURE>
     is_a LOCATABLE
 
-feature_group ("access")
-
-    |
-    | Parent `HISTORY` object of this `EVENT`..
-    |
-    prop parent : HISTORY<T> ;
-    
+feature_group ("attributes")
+ 
     |
     | Time of this event. If the width is non-zero, it is the time point of the trailing edge of
     | the event.
@@ -40,6 +35,8 @@ feature_group ("access")
     |
     prop state :? ITEM_STRUCTURE ;
 
+feature_group ("access")
+
     |
     | Offset of this event from origin, computed as time.diff(parent.origin).
     |
@@ -53,7 +50,7 @@ feature_group ("infrastructure")
     |
     | Parent of this node in a compositional hierarchy.
     |
-    prop parent : LOCATABLE ;
+    prop parent : HISTORY<T> ;
 
     |
     | The item at a path (relative to this item); only valid for unique paths, i.e. paths that

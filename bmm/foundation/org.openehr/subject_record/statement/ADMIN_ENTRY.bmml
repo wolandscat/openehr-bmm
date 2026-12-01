@@ -22,7 +22,7 @@ import org.openehr:representation;
 class ADMIN_ENTRY
     is_a ENTRY
 
-feature_group ("access")
+feature_group ("attributes")
 
     |
     | Content of the Admin Entry. The data of the Entry; modelled in archetypes.
