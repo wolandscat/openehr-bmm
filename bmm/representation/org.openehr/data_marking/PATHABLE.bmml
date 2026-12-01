@@ -29,7 +29,7 @@ feature_group ("infrastructure")
     | The item at a path (relative to this item); only valid for unique paths, i.e. paths that
     | resolve to a single item.
     |
-    func item_at_path (a_path : String) : Any
+    abstract func item_at_path (a_path : String) : Any
         pre_cond
             path_valid: path_unique (a_path);
         ;
@@ -37,25 +37,32 @@ feature_group ("infrastructure")
     |
     | List of items corresponding to a non-unique path.
     |
-    func items_at_path (a_path : String) : List<Any> ;
-
+    abstract func items_at_path (a_path : String) : List<Any>
+        pre_cond
+            path_valid: ¬a_path.is_empty;
+        ;
+        
     |
     | True if the path exists in the data with respect to the current item.
     |
-    func path_exists (a_path : String) : Boolean
+    abstract func path_exists (a_path : String) : Boolean
         pre_cond
             path_valid: ¬a_path.is_empty;
         ;
 
     |
+    | The path to an item relative to the root of this archetyped structure.
+    |
+    abstract func path_of_item (a_loc : PATHABLE) : String ;
+
+    |
     | True if the path corresponds to a single item in the data.
     |
     func path_unique (a_path : String) : Boolean
+        pre_cond
+            path_valid: ¬a_path.is_empty;
+        do
+            Result := items_at_path (a_path).count = 1;
         ;
-
-    |
-    | The path to an item relative to the root of this archetyped structure.
-    |
-    func path_of_item (a_loc : PATHABLE) : String ;
 
 end

@@ -109,13 +109,9 @@ feature_group ("access")
 
 invariant
     version_count_valid: version_count >= 0;
-
     all_version_ids_valid: all_version_ids.count = version_count;
-
     all_versions_valid: all_versions.count = version_count;
-
     latest_version_valid: version_count > 0 ⇒ ∃latest_version;
-
     uid_validity: uid.extension.is_empty();
 
 end
