@@ -22,6 +22,6 @@ feature_group ("access")
     | Optional reference to more detailed demographic or identification information for this
     | party, in an external system.
     |
-    prop external_ref :? PARTY_REF ;
+    prop external_ref :? OBJECT_REF<Any> ;
 
 end
