@@ -39,13 +39,13 @@ feature_group ("access")
     | Data media type coded from openEHR code set media types (interface for the IANA MIME types
     | code set).
     |
-    prop media_type : CODE_PHRASE «iana.media-types» ;
+    prop media_type : CODE_PHRASE «iana.media_types» ;
 
     |
     | Compression type, a coded value from the openEHR Integrity check code set. Void means no
     | compression.
     |
-    prop compression_algorithm :? CODE_PHRASE «iana.compression-algorithms» ;
+    prop compression_algorithm :? CODE_PHRASE «openehr.compression_algorithms» ;
 
     |
     | Binary cryptographic integrity checksum.
@@ -55,7 +55,7 @@ feature_group ("access")
     |
     | Type of integrity check, a coded value from the openEHR `Integrity check` code set.
     |
-    prop integrity_check_algorithm :? CODE_PHRASE «iana.integrity-check-algorithms» ;
+    prop integrity_check_algorithm :? CODE_PHRASE «openehr.integrity_check_algorithms» ;
 
     |
     | The thumbnail for this item, if one exists; mainly for graphics formats.
@@ -95,15 +95,7 @@ feature_group ("access")
 
 invariant
     not_empty: is_inline ∨ is_external;
-
-    media_type_valid: ∃media_type ∧ TV.code_set (TV.Code_set_id_media_types).has_code (media_type.code_string);
-
-    compression_algorithm_validity: ∃compression_algorithm ⇒ TV.code_set (TV.Code_set_id_compression_algorithms).has_code (compression_algorithm.code_string);
-
     integrity_check_validity: ∃integrity_check ⇒ ∃integrity_check_algorithm;
-
-    integrity_check_algorithm_validity: ∃integrity_check_algorithm ⇒ TV.code_set (TV.Code_set_id_integrity_check_algorithms).has_code (integrity_check_algorithm.code_string);
-
     size_valid: size >= 0;
 
 end
