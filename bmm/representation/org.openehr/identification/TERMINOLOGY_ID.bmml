@@ -19,5 +19,5 @@
 |
 class TERMINOLOGY_ID
     is_a OBJECT_ID
-
+        
 end

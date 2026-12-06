@@ -13,7 +13,7 @@
 | A fully coordinated (i.e. all coordination has been performed) term from a terminology
 | service (as distinct from a particular terminology).
 |
-class CODE_PHRASE
+builtin class CODE_PHRASE
 
 feature_group ("access")
 
@@ -37,6 +37,13 @@ feature_group ("access")
     | both required.
     |
     prop preferred_term :? String ;
+
+feature_group ("conversion")
+
+    func as_string: String
+        do
+            Result := terminology_id.as_string + Basic_definitions.Terminology_separator + code_string;
+        ;
 
 invariant
     code_string_valid: ¬code_string.is_empty();

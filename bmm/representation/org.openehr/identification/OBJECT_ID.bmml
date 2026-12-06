@@ -27,4 +27,12 @@ feature_group ("access")
     |
     prop value : String ;
 
+
+feature_group ("conversion")
+
+    func as_string: String
+        do
+            Result := value;
+        ;
+        
 end

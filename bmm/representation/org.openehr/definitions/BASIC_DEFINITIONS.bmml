@@ -46,6 +46,8 @@ feature_group ("infrastructure")
     
     const Regex_any_string: String = ".*" ;
     
+    const Terminology_separator: String = "::" ;
+    
 feature_group ("comparison")
 
     |
