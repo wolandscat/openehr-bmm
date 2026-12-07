@@ -42,7 +42,7 @@ feature_group ("conversion")
 
     func as_string: String
         do
-            Result := terminology_id.as_string + Basic_definitions.Terminology_separator + code_string;
+            Result := terminology_id.as_string + BASIC_DEFINITIONS.Terminology_separator + code_string;
         ;
 
 invariant
