@@ -13,7 +13,7 @@
 class OPENEHR_DEFINITIONS
     is_a BASIC_DEFINITIONS
 
-feature_group ("infrastructure")
+feature_group ("access")
 
     |
     | Predefined terminology identifier to indicate it is local to the knowledge
