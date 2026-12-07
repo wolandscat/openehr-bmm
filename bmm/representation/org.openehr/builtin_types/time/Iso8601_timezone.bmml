@@ -50,11 +50,6 @@ feature_group ("access")
     |
     func is_gmt : Boolean ;
 
-    |
-    | Return timezone string in extended format.
-    |
-    func as_string : String ;
-
 invariant
     min_hour_valid: sign = -1 ⇒ hour > 0 ∧ hour ≤ Time_definitions.Min_timezone_hour;
     max_hour_valid: sign = 1 ⇒ hour > 0 ∧ hour ≤ Time_definitions.Max_timezone_hour;

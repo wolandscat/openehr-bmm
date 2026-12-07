@@ -59,11 +59,6 @@ feature_group ("access")
     |
     func day_unknown : Boolean ;
 
-    |
-    | Return string value in extended format.
-    |
-    func as_string : String ;
-
 invariant
     year_valid: Time_definitions.valid_year (year);
     month_valid: ¬month_unknown ⇒ Time_definitions.valid_month (month);

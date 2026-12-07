@@ -35,4 +35,14 @@ feature_group ("access")
     |
     func is_extended : Boolean ;
 
+feature_group ("conversion")
+
+    |
+    | Return string value in extended format.
+    |
+    func as_string : String 
+        do
+            Result := value ;
+        ;
+    
 end

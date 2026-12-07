@@ -77,11 +77,6 @@ feature_group ("access")
     |
     func to_seconds : Real ;
 
-    |
-    | Return the duration string value.
-    |
-    func as_string : String ;
-
 invariant
     years_valid: years >= 0;
     months_valid: months >= 0;

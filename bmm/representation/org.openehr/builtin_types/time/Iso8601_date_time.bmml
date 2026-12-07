@@ -119,11 +119,6 @@ feature_group ("access")
     | form `"YYYY-MM"` or `"YYYYMM"`.
     |
     func day_unknown : Boolean ;
-    
-    |
-    | Return the string value in extended format.
-    |
-    func as_string : String ;
 
 invariant
     year_valid: Time_definitions.valid_year (year);
