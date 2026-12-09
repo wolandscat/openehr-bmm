@@ -20,7 +20,7 @@ feature_group ("definitions")
     
     const Code_set_id_languages: String = "iso.iso_639-1";
 
-    const Code_set_id_character_sets: String = "iana.character-sets";
+    const Code_set_id_character_sets: String = "iana.character_sets";
     
     const Code_set_id_countries: String = "iso.iso_3166-2";
 

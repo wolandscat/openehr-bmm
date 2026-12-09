@@ -58,7 +58,7 @@ feature_group ("attributes")
     | Name of character set in which text values in this Entry are encoded. Coded from openEHR
     | Code Set character sets.
     |
-    prop encoding : CODE_PHRASE «iana.character-sets» ;
+    prop encoding : CODE_PHRASE «iana.character_sets» ;
 
     |
     | Other participations at `ENTRY` level.
